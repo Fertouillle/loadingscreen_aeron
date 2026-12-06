@@ -71,36 +71,50 @@
 
   var stepEl = $("step"), fileEl = $("file"), countEl = $("count"),
       pctEl = $("pct"), fillEl = $("fill");
-  var total = 0, needed = 0, real = false;
+  var total = null, needed = null, filePhase = true, real = false;
 
-  function setStep(text) { if (text && stepEl.textContent !== text) stepEl.textContent = text; }
+  function readCount(value) {
+    if (typeof value !== "number" && !(typeof value === "string" && /^\d+$/.test(value))) return null;
+    var n = Number(value);
+    return isFinite(n) && n >= 0 && Math.floor(n) === n ? n : null;
+  }
 
   function draw() {
-    var done = total > 0 ? Math.max(0, total - needed) : 0;
-    var pct = total > 0 ? Math.min(100, Math.round(done / total * 100)) : 0;
-    fillEl.style.width = pct + "%";
-    pctEl.textContent = pct + " %";
-    countEl.textContent = total > 0 ? done + " / " + total + " fichiers" : "";
+    var known = filePhase && total > 0 && needed !== null && needed <= total;
+    var done = known ? total - needed : 0;
+    var pct = known ? Math.floor(done * 100 / total) : 0;
+    fillEl.className = known ? "" : "waiting";
+    fillEl.style.width = known ? pct + "%" : "";
+    pctEl.textContent = known ? pct + " %" : "";
+    countEl.textContent = known ? done + " / " + total + " fichiers" : "";
   }
 
   window.SetStatusChanged = function (status) {
     real = true;
+    if (!status) return;
+    filePhase = /downloading|getting|retrieving server info/i.test(status) && !/workshop/i.test(status);
+    if (!filePhase) fileEl.textContent = "";
+    var label = status;
     for (var s = 0; s < STEPS.length; s++) {
-      if (STEPS[s][0].test(status)) { setStep(STEPS[s][1]); return; }
+      if (STEPS[s][0].test(status)) { label = STEPS[s][1]; break; }
     }
-    setStep(status);
+    stepEl.textContent = label;
+    draw();
   };
-  window.SetFilesTotal = function (n) { real = true; total = n; draw(); };
-  window.SetFilesNeeded = function (n) { real = true; needed = n; draw(); };
+  window.SetFilesTotal = function (n) { real = true; total = readCount(n); draw(); };
+  window.SetFilesNeeded = function (n) { real = true; needed = readCount(n); draw(); };
   window.DownloadingFile = function (name) {
     real = true;
-    setStep("Téléchargement des ressources");
+    filePhase = true;
+    stepEl.textContent = "Téléchargement des ressources";
     fileEl.textContent = name || "";
+    draw();
   };
 
   draw();
 
-  /* ---------- aperçu hors jeu (navigateur) ---------- */
+  /* La démo est réservée aux fichiers ouverts localement. */
+  if (window.location.protocol !== "file:") return;
   setTimeout(function () {
     if (gotDetails || real) return;
     var P = C.preview || {};

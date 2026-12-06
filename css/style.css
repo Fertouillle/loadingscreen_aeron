@@ -32,8 +32,10 @@ h1 span::before, h1 span::after { content: ""; width: 38px; height: 1px; margin:
 .status, .details { display: flex; justify-content: space-between; align-items: baseline; }
 .status { font-size: 15px; }
 #pct { color: #c5e4ff; font-variant-numeric: tabular-nums; }
-.bar { background: rgba(201,223,243,.24); height: 3px; margin: 8px 0; }
+.bar { overflow: hidden; background: rgba(201,223,243,.24); height: 3px; margin: 8px 0; }
 #fill { display: block; height: 100%; background: var(--accent); transition: width .45s ease-out; }
+#fill.waiting { width: 25%; animation: waiting 1.8s ease-in-out infinite alternate; }
+@keyframes waiting { to { transform: translateX(300%); } }
 .details { color: var(--muted); min-height: 1.4em; font: 12px/1.4 Consolas, monospace; }
 #file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #count { flex-shrink: 0; margin-left: 10px; }
@@ -45,6 +47,6 @@ h1 span::before, h1 span::after { content: ""; width: 38px; height: 1px; margin:
 @media (max-width: 700px) { .loading { width: 78%; } h1 { font-size: 12vw; } header, #discord { font-size: 10px; } }
 @media (max-height: 580px) { .signature { bottom: 34vh; } .crest { height: 20vh; } h1 { font-size: 10vh; } #tip { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) {
-  .snow span { animation-play-state: paused; }
+  .snow span, #fill.waiting { animation-play-state: paused; }
   .bg img, #fill, #tip { transition: none; }
 }
