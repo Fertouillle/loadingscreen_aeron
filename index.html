@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Flotte Aeron — Chargement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noël à bord · Flotte Aeron — Chargement</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,26 +17,26 @@
   </div>
   <div class="shade"></div>
 
-  <div class="map"><b id="map">—</b> &nbsp;·&nbsp; <span id="discord"></span></div>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="mast">
+    <strong>Flotte Aeron</strong>
+    <span id="discord"></span>
+  </header>
 
-  <!-- tout est à gauche : GMod pose son propre encadré en bas à droite -->
-  <div class="main">
-    <div class="mark">
-      <img src="assets/img/logo.png" alt="">
-      <div>
-        <h1>Flotte Aeron</h1>
-        <div class="server"><span id="server">[FR] CloneWars - Aeron</span></div>
-      </div>
+  <main>
+    <div class="hero">
+      <img class="crest" src="assets/img/aeron-noel.png" alt="Écusson de Noël de la Flotte Aeron">
+      <h1>Noël <em>à bord</em></h1>
+      <p class="location">Serveur principal <span aria-hidden="true">/</span> <b id="map">—</b></p>
     </div>
-
-    <p class="tip" id="tip"></p>
-
-    <div class="load">
-      <span><span id="step">Connexion au serveur</span><span id="file"></span></span>
-      <span><span id="count"></span> &nbsp; <span class="pct" id="pct">0 %</span></span>
-    </div>
-    <div class="bar"><i id="fill"></i></div>
-  </div>
+    <section class="console" aria-label="Chargement du serveur">
+      <div id="server">[FR] CloneWars - Aeron</div>
+      <div class="status"><strong id="step">Connexion au serveur</strong><b id="pct">0 %</b></div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="details"><span id="file"></span><span id="count"></span></div>
+      <p id="tip"></p>
+    </section>
+  </main>
 
   <script src="config.js"></script>
   <script src="js/loading.js"></script>

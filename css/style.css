@@ -1,82 +1,68 @@
-/* Écran de chargement — Flotte Aeron
-   Navigateur de GMod = vieux Chromium : pas de inset, pas de min()/clamp(),
-   pas de backdrop-filter, pas de filter. */
-
+/* Les positions explicites et les dégradés CSS fonctionnent dans Chromium embarqué. */
 :root {
-  --acc: #6cb8ff;
-  --txt: #f2f4f7;
-  --dim: rgba(242, 244, 247, 0.62);
-  --gap: 64px;
-  --cond: "Bahnschrift SemiBold Condensed", "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif;
+  --paper: #fff7e6;
+  --gold: #e8c986;
+  --muted: #d0d3c9;
+  --margin: 5vw;
 }
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html, body {
-  width: 100%; height: 100%; overflow: hidden;
-  background: #05080d; color: var(--txt);
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-}
-
-/* ---------- fond ---------- */
-.bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
-.bg img {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0;
-  -webkit-transition: opacity 2s ease-in-out; transition: opacity 2s ease-in-out;
-}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; background: #0b1817; color: var(--paper); font: 16px "Segoe UI", Arial, sans-serif; }
+.bg, .bg img, .shade, .snow { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }
+.bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; }
 .bg img.on { opacity: 1; }
-
 .shade {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: -webkit-linear-gradient(top, rgba(5,8,13,.5) 0%, rgba(5,8,13,0) 16%, rgba(5,8,13,0) 50%, rgba(5,8,13,.85) 82%, rgba(5,8,13,.95) 100%);
-  background: linear-gradient(180deg, rgba(5,8,13,.5) 0%, rgba(5,8,13,0) 16%, rgba(5,8,13,0) 50%, rgba(5,8,13,.85) 82%, rgba(5,8,13,.95) 100%);
+  background: linear-gradient(90deg, rgba(5,22,21,.91), rgba(6,22,23,.67) 32%, transparent 76%),
+              linear-gradient(0deg, rgba(2,12,14,.86), transparent 50%, rgba(3,15,16,.43));
 }
-
-/* ---------- coin haut droit : carte, discrète ---------- */
-.map {
-  position: fixed; top: 36px; right: var(--gap);
-  text-align: right; font-size: 13px; color: var(--dim);
-  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+.snow {
+  top: -180px; pointer-events: none; opacity: .6;
+  background-image: radial-gradient(circle at 20px 26px, #fff 1px, transparent 2px),
+                    radial-gradient(circle at 113px 84px, #fff 0.5px, transparent 1.5px);
+  background-size: 191px 180px, 247px 180px;
+  animation: fall 16s linear infinite;
 }
-.map b { color: var(--txt); font-weight: 600; }
-
-/* ---------- tout à gauche : GMod affiche son propre encadré en bas à droite ---------- */
-.main { position: fixed; left: var(--gap); bottom: 56px; width: 820px; }
-
-.mark { display: flex; align-items: center; gap: 28px; }
-.mark img { width: 150px; height: auto; }
-.mark h1 {
-  font-family: var(--cond); font-weight: 600;
-  font-size: 96px; line-height: .9; letter-spacing: .01em; white-space: nowrap;
-  text-transform: uppercase;
+@keyframes fall { to { transform: translateY(180px); } }
+.mast {
+  position: absolute; top: 4vh; left: var(--margin); right: var(--margin);
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,245,213,.35); padding-bottom: 15px;
 }
-.mark .server { font-size: 18px; white-space: nowrap; color: var(--dim); margin-top: 8px; }
-
-.tip {
-  margin-top: 30px; max-width: 640px; min-height: 48px;
-  font-size: 16px; line-height: 1.55; color: var(--dim);
-  -webkit-transition: opacity .4s ease; transition: opacity .4s ease;
+.mast strong { font-size: 14px; text-transform: uppercase; letter-spacing: .26em; }
+#discord { font-size: 13px; color: var(--paper); text-shadow: 0 1px 4px #071817; }
+main {
+  position: absolute; top: 13vh; bottom: 5vh; left: var(--margin); width: 54vw; max-width: 780px;
+  display: flex; flex-direction: column;
 }
-
-.load {
-  margin-top: 26px;
-  display: flex; justify-content: space-between; align-items: baseline;
-  font-size: 13px; color: var(--dim);
+.hero { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.crest { height: 20vh; max-height: 205px; width: auto; margin-left: -.6vh; }
+h1 { margin: 1.4vh 0 1vh; font: normal 7vw/.99 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+h1 em { color: var(--gold); }
+.location, #server { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.location { margin: 0; color: var(--gold); }
+.location span { margin: 0 .7em; opacity: .7; }
+.location b { font-weight: 500; color: var(--paper); }
+.console { width: 100%; max-width: 610px; }
+#server { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status, .details { display: flex; align-items: baseline; justify-content: space-between; }
+.status { margin: 5px 0 10px; font-size: 18px; }
+#pct { font-variant-numeric: tabular-nums; color: var(--gold); }
+.bar { height: 4px; background: rgba(255,255,255,.24); }
+#fill { display: block; height: 100%; background: var(--gold); transition: width .45s ease-out; }
+.details { min-height: 25px; padding-top: 5px; font: 12px Consolas, monospace; color: var(--muted); }
+#file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#count { flex-shrink: 0; margin-left: 10px; }
+#tip { margin: 10px 0 0; padding-left: 14px; border-left: 2px solid var(--gold); min-height: 3em; line-height: 1.5; color: var(--paper); transition: opacity .3s; }
+@media (max-width: 750px) {
+  main { width: 84vw; }
+  h1 { font-size: 13vw; }
+  #tip { font-size: 14px; }
 }
-.load #step { color: var(--txt); font-weight: 600; margin-right: 14px; }
-.load #file { white-space: nowrap; }
-.load .pct { font-family: var(--cond); font-size: 18px; color: var(--txt); }
-
-.bar { position: relative; margin-top: 10px; height: 3px; background: rgba(255,255,255,.12); }
-.bar i {
-  position: absolute; top: 0; left: 0; bottom: 0; width: 0; background: var(--acc);
-  -webkit-transition: width .6s ease-out; transition: width .6s ease-out;
+@media (max-height: 550px) {
+  .crest { height: 14vh; }
+  h1 { font-size: 10vh; }
+  #tip { margin-top: 4px; }
 }
-
-@media (max-width: 1500px) {
-  :root { --gap: 44px; }
-  .main { width: 680px; }
-  .mark img { width: 122px; }
-  .mark h1 { font-size: 78px; }
+@media (prefers-reduced-motion: reduce) {
+  .snow { animation: none; }
+  .bg img, #fill, #tip { transition: none; }
 }
