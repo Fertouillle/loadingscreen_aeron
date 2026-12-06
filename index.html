@@ -7,38 +7,39 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- images en dur : la première s'affiche même si le JS ne tourne pas -->
-  <div class="bg">
+  <main>
+    <aside class="station">
+      <header>Flotte <strong>Aeron</strong></header>
+      <div class="insignia">
+        <img class="crest" src="assets/img/aeron-noel.png" alt="Écusson de Noël de la Flotte Aeron">
+        <h1>Joyeux Noël</h1>
+        <div id="server">[FR] CloneWars - Aeron</div>
+      </div>
+      <section aria-label="Chargement">
+        <b id="pct">0 %</b>
+        <div class="bar"><i id="fill"></i></div>
+        <strong id="step">Connexion au serveur</strong>
+        <div id="file"></div>
+        <div id="count"></div>
+      </section>
+      <footer id="discord"></footer>
+    </aside>
+    <div class="scene">
+      <figure>
+        <div class="bg">
     <img class="on" src="assets/img/backgrounds/1.jpg" alt="">
     <img src="assets/img/backgrounds/2.jpg" alt="">
     <img src="assets/img/backgrounds/3.jpg" alt="">
     <img src="assets/img/backgrounds/4.jpg" alt="">
   </div>
-  <div class="shade"></div>
-
-  <header class="mast">
-    <b id="map">—</b>
-    <span id="discord"></span>
-  </header>
-
-  <main>
-    <div class="identity">
-      <img class="crest" src="assets/img/aeron-noel.png" alt="Écusson de Noël de la Flotte Aeron">
-      <div class="name">
-        <h1><span>Flotte</span> Aeron</h1>
-        <div id="server">[FR] CloneWars - Aeron</div>
-      </div>
-    </div>
-    <section class="console" aria-label="Chargement du serveur">
-      <div class="status"><strong id="step">Connexion au serveur</strong><b id="pct">0 %</b></div>
-      <div class="bar"><i id="fill"></i></div>
-      <div class="details"><span id="file"></span><span id="count"></span></div>
+        <figcaption><span>Carte</span><b id="map">—</b></figcaption>
+      </figure>
       <p id="tip"></p>
-    </section>
+    </div>
+    <div class="snow" aria-hidden="true"></div>
   </main>
-
   <script src="config.js"></script>
   <script src="js/loading.js"></script>
+  <script src="js/snow.js"></script>
 </body>
 </html>
