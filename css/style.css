@@ -1,68 +1,43 @@
-/* Les positions explicites et les dégradés CSS fonctionnent dans Chromium embarqué. */
 :root {
-  --paper: #fff7e6;
-  --gold: #e8c986;
-  --muted: #d0d3c9;
-  --margin: 5vw;
+  --accent: #6cb8ff;
+  --text: #f2f4f7;
+  --muted: #bcc5d0;
+  --margin: 4vw;
+  --display: "Bahnschrift SemiBold Condensed", Bahnschrift, "Arial Narrow", sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; overflow: hidden; background: #0b1817; color: var(--paper); font: 16px "Segoe UI", Arial, sans-serif; }
-.bg, .bg img, .shade, .snow { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }
+body { margin: 0; overflow: hidden; background: #05080d; color: var(--text); font: 16px "Segoe UI", Arial, sans-serif; }
+.bg, .bg img, .shade { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }
 .bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; }
 .bg img.on { opacity: 1; }
 .shade {
-  background: linear-gradient(90deg, rgba(5,22,21,.91), rgba(6,22,23,.67) 32%, transparent 76%),
-              linear-gradient(0deg, rgba(2,12,14,.86), transparent 50%, rgba(3,15,16,.43));
+  background: linear-gradient(0deg, rgba(5,8,13,.96), rgba(5,8,13,.75) 20%, transparent 57%),
+              linear-gradient(140deg, rgba(5,8,13,.15), transparent 48%),
+              linear-gradient(180deg, rgba(5,8,13,.56), transparent 13%);
 }
-.snow {
-  top: -180px; pointer-events: none; opacity: .6;
-  background-image: radial-gradient(circle at 20px 26px, #fff 1px, transparent 2px),
-                    radial-gradient(circle at 113px 84px, #fff 0.5px, transparent 1.5px);
-  background-size: 191px 180px, 247px 180px;
-  animation: fall 16s linear infinite;
-}
-@keyframes fall { to { transform: translateY(180px); } }
-.mast {
-  position: absolute; top: 4vh; left: var(--margin); right: var(--margin);
-  display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 1px solid rgba(255,245,213,.35); padding-bottom: 15px;
-}
-.mast strong { font-size: 14px; text-transform: uppercase; letter-spacing: .26em; }
-#discord { font-size: 13px; color: var(--paper); text-shadow: 0 1px 4px #071817; }
-main {
-  position: absolute; top: 13vh; bottom: 5vh; left: var(--margin); width: 54vw; max-width: 780px;
-  display: flex; flex-direction: column;
-}
-.hero { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-.crest { height: 20vh; max-height: 205px; width: auto; margin-left: -.6vh; }
-h1 { margin: 1.4vh 0 1vh; font: normal 7vw/.99 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
-h1 em { color: var(--gold); }
-.location, #server { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-.location { margin: 0; color: var(--gold); }
-.location span { margin: 0 .7em; opacity: .7; }
-.location b { font-weight: 500; color: var(--paper); }
-.console { width: 100%; max-width: 610px; }
-#server { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mast { position: absolute; top: 4vh; right: var(--margin); display: flex; align-items: center; font-size: 14px; text-shadow: 0 1px 4px #05080d; }
+#discord { border-left: 1px solid #a0a9b5; padding-left: 12px; margin-left: 12px; }
+main { position: absolute; bottom: 4vh; left: var(--margin); width: 54vw; max-width: 640px; }
+.identity { display: flex; align-items: center; margin-bottom: 3vh; }
+.crest { width: 108px; height: auto; margin-right: 20px; }
+.name { min-width: 0; }
+h1 { margin: 0; text-transform: uppercase; font: 700 72px/.94 var(--display); }
+h1 span { display: block; font-size: 15px; letter-spacing: .22em; margin-bottom: 4px; }
+#server { margin-top: 5px; font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status, .details { display: flex; align-items: baseline; justify-content: space-between; }
-.status { margin: 5px 0 10px; font-size: 18px; }
-#pct { font-variant-numeric: tabular-nums; color: var(--gold); }
-.bar { height: 4px; background: rgba(255,255,255,.24); }
-#fill { display: block; height: 100%; background: var(--gold); transition: width .45s ease-out; }
-.details { min-height: 25px; padding-top: 5px; font: 12px Consolas, monospace; color: var(--muted); }
+.status { margin-bottom: 8px; font-size: 17px; }
+#pct { font-variant-numeric: tabular-nums; }
+.bar { height: 3px; background: rgba(218,231,247,.28); }
+#fill { display: block; height: 100%; background: var(--accent); transition: width .45s ease-out; }
+.details { min-height: 22px; padding-top: 6px; font: 12px Consolas, monospace; color: var(--muted); }
 #file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #count { flex-shrink: 0; margin-left: 10px; }
-#tip { margin: 10px 0 0; padding-left: 14px; border-left: 2px solid var(--gold); min-height: 3em; line-height: 1.5; color: var(--paper); transition: opacity .3s; }
-@media (max-width: 750px) {
-  main { width: 84vw; }
-  h1 { font-size: 13vw; }
+#tip { margin: 12px 0 0; min-height: 3em; line-height: 1.5; color: var(--muted); transition: opacity .3s; }
+@media (max-width: 750px), (max-height: 550px) {
+  .crest { width: 72px; margin-right: 12px; }
+  h1 { font-size: 48px; }
+  h1 span { font-size: 12px; }
   #tip { font-size: 14px; }
 }
-@media (max-height: 550px) {
-  .crest { height: 14vh; }
-  h1 { font-size: 10vh; }
-  #tip { margin-top: 4px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .snow { animation: none; }
-  .bg img, #fill, #tip { transition: none; }
-}
+@media (max-width: 750px) { main { width: 84vw; } }
+@media (prefers-reduced-motion: reduce) { .bg img, #fill, #tip { transition: none; } }
