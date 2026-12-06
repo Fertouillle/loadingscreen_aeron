@@ -1,56 +1,49 @@
 :root {
-  --ink: #0c1928;
-  --paper: #eaf0f4;
-  --muted: #b3c5d4;
+  --ink: #070e18;
+  --text: #f2f6fa;
+  --muted: #c1cedb;
   --accent: #6cb8ff;
-  --display: Bahnschrift, "Arial Narrow", "Segoe UI", sans-serif;
+  --edge: 4vw;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--ink); color: var(--paper); font: 16px "Segoe UI", Arial, sans-serif; }
-main { position: relative; display: flex; min-height: 100vh; overflow: hidden; }
-.station {
-  position: relative; z-index: 2; width: 31%; padding: 4vh 3.3vw;
-  display: flex; flex-direction: column;
-  background: linear-gradient(145deg, #182f47, #0d1b2b 58%, #08131e);
-  border-right: 1px solid #42566a;
-}
-header { font: 18px var(--display); letter-spacing: .14em; text-transform: uppercase; }
-header strong { font-weight: 800; }
-.insignia { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2vh 0; }
-.crest { width: 76%; max-width: 245px; max-height: 30vh; object-fit: contain; }
-h1 { margin: 2vh 0 .5vh; font: 700 3.1vw/1.15 var(--display); }
-#server { font-size: 14px; color: var(--muted); }
-#pct { font: 500 46px/1 var(--display); font-variant-numeric: tabular-nums; }
-.bar { margin: 12px 0; height: 5px; background: #33495d; }
-#fill { display: block; height: 100%; background: var(--accent); transition: width .45s ease-out; }
-#step { display: block; font-size: 16px; }
-#file, #count { color: var(--muted); font: 12px/1.5 Consolas, monospace; min-height: 1.5em; }
-#file { margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-footer { margin-top: 4vh; padding-top: 14px; border-top: 1px solid #394b5c; color: var(--muted); font-size: 13px; }
-.scene { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 5vh 4vw 10vh; background: radial-gradient(ellipse at 75% 10%, #34506b, #152a40 56%, #101e2c); }
-figure { margin: 0; padding: 9px 9px 0; background: var(--paper); color: var(--ink); transform: rotate(-2deg); box-shadow: 2px 12px 28px rgba(0,0,0,.35); }
-.bg { position: relative; height: 52vh; overflow: hidden; background: var(--ink); }
-.bg img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; }
+body { margin: 0; color: var(--text); background: var(--ink); font: 16px "Segoe UI", Arial, sans-serif; }
+main { height: 100vh; position: relative; overflow: hidden; }
+.bg, .bg img, .shade, .snow { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease; }
 .bg img.on { opacity: 1; }
-figcaption { display: flex; align-items: baseline; padding: 12px 9px 15px; }
-figcaption span { color: #495e71; font: 11px Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; margin-right: 14px; }
-#map { font: 600 22px var(--display); }
-#tip { position: relative; z-index: 2; margin: 5vh 0 0 1vw; max-width: 480px; min-height: 3em; line-height: 1.5; transition: opacity .3s; }
-.snow { position: absolute; top: 0; right: 0; bottom: 0; left: 31%; overflow: hidden; pointer-events: none; }
-.snow span { position: absolute; top: -32px; color: white; font-family: "Segoe UI Symbol", sans-serif; text-shadow: 0 1px 3px #344859; animation: fall linear infinite; }
-@keyframes fall { from { transform: translate(-18px,0) rotate(-35deg); } to { transform: translate(20px,calc(100vh + 48px)) rotate(90deg); } }
-@media (max-width: 760px) {
-  .station { width: 39%; padding: 3vh 2.5vw; }
-  .scene { padding: 4vh 3vw; }
-  .snow { left: 39%; }
-  h1 { font-size: 5vw; }
-  #tip { font-size: 14px; }
+.shade {
+  background: radial-gradient(ellipse at 50% 60%, rgba(4,13,25,.38), transparent 44%),
+              linear-gradient(180deg, rgba(4,12,22,.84), rgba(6,16,30,.12) 17%, rgba(7,17,31,.08) 38%, rgba(5,14,27,.60) 68%, #070e18 100%);
 }
-@media (max-height: 560px) {
-  .crest { max-height: 19vh; }
-  #pct { font-size: 30px; }
-  footer { margin-top: 2vh; }
+header, #discord { position: absolute; top: 3.6vh; color: var(--muted); font: 13px "Segoe UI", sans-serif; text-shadow: 0 1px 4px var(--ink); }
+header { left: var(--edge); display: flex; align-items: baseline; max-width: 66%; }
+#server { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#map { margin-left: 14px; border-left: 1px solid #8194a7; padding-left: 14px; }
+#discord { right: var(--edge); }
+.signature {
+  position: absolute; left: 0; right: 0; bottom: 25vh; text-align: center;
+  text-shadow: 0 3px 25px rgba(1,9,18,.55);
 }
+.crest { width: auto; height: 12vh; max-height: 140px; }
+h1 { margin: 1vh 0 0; font: 600 8.7vw/.99 Bahnschrift, "Arial Narrow", Arial, sans-serif; letter-spacing: .17em; text-indent: .17em; text-transform: uppercase; }
+h1 span { display: flex; align-items: center; justify-content: center; font: 600 14px/1.6 "Segoe UI", sans-serif; letter-spacing: .54em; text-indent: .54em; }
+h1 span::before, h1 span::after { content: ""; width: 38px; height: 1px; margin: 0 12px; background: #b2ccde; }
+.loading { position: absolute; left: var(--edge); bottom: 3.6vh; width: 55%; max-width: 670px; }
+.status, .details { display: flex; justify-content: space-between; align-items: baseline; }
+.status { font-size: 15px; }
+#pct { color: #c5e4ff; font-variant-numeric: tabular-nums; }
+.bar { background: rgba(201,223,243,.24); height: 3px; margin: 8px 0; }
+#fill { display: block; height: 100%; background: var(--accent); transition: width .45s ease-out; }
+.details { color: var(--muted); min-height: 1.4em; font: 12px/1.4 Consolas, monospace; }
+#file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#count { flex-shrink: 0; margin-left: 10px; }
+#tip { margin: 10px 0 0; min-height: 3em; color: var(--muted); font-size: 14px; line-height: 1.5; transition: opacity .3s; }
+.snow { overflow: hidden; pointer-events: none; }
+.snow span { position: absolute; top: -32px; color: white; font-family: "Segoe UI Symbol", sans-serif; animation: fall linear infinite; }
+.snow .powder { border-radius: 50%; background: #e2f2ff; box-shadow: 0 0 3px #e2f2ff; }
+@keyframes fall { from { transform: translate(-18px,0) rotate(-35deg); } to { transform: translate(35px,calc(100vh + 48px)) rotate(90deg); } }
+@media (max-width: 700px) { .loading { width: 78%; } h1 { font-size: 15vw; } header, #discord { font-size: 10px; } }
+@media (max-height: 580px) { .signature { bottom: 34vh; } .crest { height: 9vh; } h1 { font-size: 12vh; } #tip { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) {
   .snow span { animation-play-state: paused; }
   .bg img, #fill, #tip { transition: none; }

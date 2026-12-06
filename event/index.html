@@ -8,35 +8,29 @@
 </head>
 <body>
   <main>
-    <aside class="station">
-      <header>Flotte <strong>Aeron</strong></header>
-      <div class="insignia">
-        <img class="crest" src="../assets/img/aeron-noel.png" alt="Écusson de Noël de la Flotte Aeron">
-        <h1>Joyeux Noël</h1>
-        <div id="server">[FR] CloneWars - Aeron | EVENT</div>
-      </div>
-      <section aria-label="Chargement">
-        <b id="pct">0 %</b>
-        <div class="bar"><i id="fill"></i></div>
-        <strong id="step">Connexion au serveur</strong>
-        <div id="file"></div>
-        <div id="count"></div>
-      </section>
-      <footer id="discord"></footer>
-    </aside>
-    <div class="scene">
-      <figure>
-        <div class="bg">
+    <div class="bg">
     <img class="on" src="../assets/img/backgrounds/4.jpg" alt="">
     <img src="../assets/img/backgrounds/3.jpg" alt="">
     <img src="../assets/img/backgrounds/1.jpg" alt="">
     <img src="../assets/img/backgrounds/2.jpg" alt="">
   </div>
-        <figcaption><span>Carte</span><b id="map">—</b></figcaption>
-      </figure>
-      <p id="tip"></p>
-    </div>
+    <div class="shade"></div>
     <div class="snow" aria-hidden="true"></div>
+    <header>
+      <div id="server">[FR] CloneWars - Aeron | EVENT</div>
+      <span id="map">—</span>
+    </header>
+    <div class="signature">
+      <img class="crest" src="../assets/img/aeron-noel.png" alt="Écusson de Noël de la Flotte Aeron">
+      <h1><span>Flotte</span>Aeron</h1>
+    </div>
+    <section class="loading" aria-label="Chargement">
+      <div class="status"><strong id="step">Connexion au serveur</strong><b id="pct">0 %</b></div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="details"><span id="file"></span><span id="count"></span></div>
+      <p id="tip"></p>
+    </section>
+    <div id="discord"></div>
   </main>
   <script src="config.js"></script>
   <script src="../js/loading.js"></script>
